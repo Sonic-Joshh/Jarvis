@@ -1,6 +1,10 @@
+import os
 import google.generativeai as genai
+from dotenv import load_dotenv
 
-genai.configure(api_key="AIzaSyBGP1o8FZ4hgMdjxIF9uGyD6bl5jngpVbs")
+# The API key lives in a local .env file (never committed). See .env.example
+load_dotenv()
+genai.configure(api_key=os.environ["GEMINI_API_KEY"])
 
 # Set up the model
 generation_config = {

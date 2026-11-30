@@ -11,6 +11,8 @@ __pycache__/
 *.so
 
 bin.py
+credentials.json
+*.json.key
 .streamlit/
 
 # Distribution / packaging

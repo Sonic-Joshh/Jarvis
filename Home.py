@@ -17,9 +17,15 @@ except errors.StreamlitAPIException:
     pass
 
 # NOTE: To update any changes to code, run following commands in cmd, in the folder, 1. git add . | 2. git commit -m 'Changed ----' | 3. git push -u origin main
-names = ['Joshua Sharma', 'Caleb Sharma', 'Pramila Sharma', 'Lakshya Sharma', 'Rachel']
-usernames = ['admin', 'potty', 'susu', 'lulu', 'rach']
-passwords = ['admin', 'potty', 'susu', 'lulu', 'rach@jarvis']
+# Logins live in the local .env file (never committed). See .env.example
+# Format: JARVIS_USERS=username:Display Name:password,username2:Name 2:password2
+import os
+from dotenv import load_dotenv
+load_dotenv()
+_users = [u.split(":", 2) for u in os.environ.get("JARVIS_USERS", "").split(",") if u.strip()]
+usernames = [u[0] for u in _users]
+names = [u[1] for u in _users]
+passwords = [u[2] for u in _users]
 credentials = {"usernames":{}}
 
 for un, name, pw in zip(usernames, names, passwords):
