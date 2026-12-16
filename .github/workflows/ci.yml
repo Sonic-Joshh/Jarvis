@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt ruff
+      - name: Lint (errors only)
+        run: ruff check --select F,E9 .
+      - name: Compiles
+        run: python -m compileall -q .
+      - name: Imports load
+        env:
+          GEMINI_API_KEY: dummy-key-for-ci
+        run: python -c "import Jarvis_API, alarm, Data, streamlit, gtts, streamlit_authenticator"
